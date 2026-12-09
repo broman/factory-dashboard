@@ -1,5 +1,5 @@
 return {
-  version = "1.0.5", pollSeconds = 5, historySeconds = 300, minHistorySeconds = 60,
+  version = "1.0.6", pollSeconds = 5, historySeconds = 300, minHistorySeconds = 60,
   pageSeconds = 15, monitorScale = "auto",
   resources = {
     {name="Iron", id="minecraft:iron_ingot", type="item"},

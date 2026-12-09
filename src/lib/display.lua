@@ -62,8 +62,7 @@ function M:build(data,w,h)
   local values={}
   for _,r in ipairs(watchlist) do
     local v={r.name,F.quantity(r.quantity,r.type),
-      r.type=="item" and "" or F.rate(r.rate,r.type),
-      r.type=="item" and "" or F.duration(r.eta)}
+      F.rate(r.rate,r.type),F.duration(r.eta)}
     for i,s in ipairs(v) do if #s>widths[i] then tableMode=false end end
     values[#values+1]=v
   end
@@ -83,10 +82,8 @@ function M:build(data,w,h)
       local v=values[i]
       wrap(rows,v[1],colors.cyan,w)
       wrap(rows,"Stored: "..v[2],r.quantity and colors.white or colors.gray,w)
-      if r.type~="item" then
       wrap(rows,"Net/min: "..v[3],r.rate and (r.rate>0 and colors.green or r.rate<0 and colors.red or colors.white) or colors.gray,w)
       wrap(rows,"ETA: "..v[4],r.eta and colors.yellow or colors.gray,w)
-      end
     end
   end
   local resources=rows
