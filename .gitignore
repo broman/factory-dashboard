@@ -1,0 +1,10 @@
+/backups/
+/last-deployment.json
+/deploy.local.json
+/OPERATIONS.txt
+**/runtime.json
+**/verification.json
+__pycache__/
+*.py[cod]
+*.luac
+.DS_Store
