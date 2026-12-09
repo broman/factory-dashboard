@@ -13,7 +13,7 @@ local function call(method)
 end
 local report={computerId=os.getComputerID(),peripheral=name,
   methods=peripheral.getMethods(name),blockName=call("getBlockName"),
-  blockStates=call("getBlockStates"),samples={}}
+  blockStates=call(type(reader.getBlockState)=="function" and "getBlockState" or "getBlockStates"),samples={}}
 local entityMethod=type(reader.hasBlockEntity)=="function" and "hasBlockEntity" or "isTileEntity"
 report.hasBlockEntity=call(entityMethod)
 print("Target: "..tostring(report.blockName))
