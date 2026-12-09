@@ -90,4 +90,19 @@ local adaptive=Display.new({getTextScale=function() return scale end,
  setTextScale=function(s) scale=s;changes=changes+1 end},"left",config)
 adaptive:scale();adaptive:scale()
 eq(scale,.5);eq(changes,1)
+local sortData={online=true,connected=true,storage={},errors={},time=0,resources={
+ {name="Gas",type="chemical",quantity=999999},
+ {name="Small",type="item",quantity=5},
+ {name="Water",type="fluid",quantity=100},
+ {name="Missing",type="item"},
+ {name="Large",type="item",quantity=100},
+ {name="Zero",type="item",quantity=0},
+ {name="Steam",type="fluid",quantity=200}}}
+local sortedPages=Display.new({},"left",config):build(sortData,57,38)
+local names={}
+for _,page in ipairs(sortedPages) do for _,r in ipairs(page.rows) do
+ if r.segments then names[#names+1]=r.segments[1].text:match("^%S+") end
+end end
+eq(table.concat(names,","),"Large,Small,Zero,Missing,Steam,Water,Gas")
+eq(sortData.resources[1].name,"Gas")
 print("PASS: "..checks.." checks; regression, units, partial failure, offline/zero handling, crafting totals, pagination and clipping")

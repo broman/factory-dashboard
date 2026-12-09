@@ -32,6 +32,18 @@ function M:scale()
   if current~=chosen then self.target.setTextScale(chosen) end
 end
 function M:build(data,w,h)
+  local watchlist={}
+  for i,r in ipairs(data.resources) do watchlist[i]=r end
+  local order={item=1,fluid=2,chemical=3}
+  table.sort(watchlist,function(a,b)
+    local at,bt=order[a.type] or 4,order[b.type] or 4
+    if at~=bt then return at<bt end
+    local av,bv=F.number(a.quantity),F.number(b.quantity)
+    if av~=bv then return av end
+    if av and a.quantity~=b.quantity then return a.quantity>b.quantity end
+    if a.name~=b.name then return a.name<b.name end
+    return (a.id or "")<(b.id or "")
+  end)
   local pages,rows={},{}
   local online=data.online==true and data.connected==true
   local offline=data.online==false or data.connected==false
@@ -48,7 +60,7 @@ function M:build(data,w,h)
   rows={}
   local widths={10,11,11,9};local tableMode=w>=44
   local values={}
-  for _,r in ipairs(data.resources) do
+  for _,r in ipairs(watchlist) do
     local v={r.name,F.quantity(r.quantity,r.type),
       r.type=="item" and "" or F.rate(r.rate,r.type),
       r.type=="item" and "" or F.duration(r.eta)}
@@ -58,7 +70,7 @@ function M:build(data,w,h)
   local header
   if tableMode and h>=6 then
     header=row(string.format("%-10s %-11s %-11s %-9s","RESOURCE","STORED","NET/MIN","ETA"),colors.cyan)
-    for i,r in ipairs(data.resources) do
+    for i,r in ipairs(watchlist) do
       local v=values[i]; local segments={}
       local cs={colors.white,r.quantity and colors.white or colors.gray,
         r.rate and (r.rate>0 and colors.green or r.rate<0 and colors.red or colors.white) or colors.gray,
@@ -67,7 +79,7 @@ function M:build(data,w,h)
       rows[#rows+1]={segments=segments}
     end
   else
-    for i,r in ipairs(data.resources) do
+    for i,r in ipairs(watchlist) do
       local v=values[i]
       wrap(rows,v[1],colors.cyan,w)
       wrap(rows,"Stored: "..v[2],r.quantity and colors.white or colors.gray,w)
